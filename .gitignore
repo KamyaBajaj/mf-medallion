@@ -13,3 +13,7 @@ data/
 
 *Zone.Identifier
 *.log
+
+target/
+dbt_packages/
+logs/

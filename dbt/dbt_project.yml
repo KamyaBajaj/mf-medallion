@@ -1,0 +1,4 @@
+name: mf_medallion
+version: "1.0"
+profile: mf_medallion
+model-paths: ["models"]

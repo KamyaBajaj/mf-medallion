@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: MF_DB
+    schema: BRONZE
+    tables:
+      - name: AMFI_SCHEME_RAW
+
+models:
+  - name: stg_amfi_scheme
+    columns:
+      - name: scheme_code
+        data_tests: [not_null, unique]
+      - name: scheme_name
+        data_tests: [not_null]
