@@ -6,6 +6,8 @@ sources:
     schema: BRONZE
     tables:
       - name: AMFI_SCHEME_RAW
+      - name: NAVALL_RAW
+      - name: NAVALL_RAW_STREAM
 
 models:
   - name: stg_amfi_scheme
