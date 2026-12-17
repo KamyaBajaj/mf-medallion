@@ -24,6 +24,14 @@ DATASETS = {
         "columns": ["ISIN", "NAV_YEAR", "NAV_MONTH"] + DAY_COLS + ["CREATED_AT", "UPDATED_AT"],
         "exprs": [f"${i}" for i in range(1, 37)],     # 3 + 31 + 2 = 36 fields
     },
+    "amfi_scheme": {
+        "subdir": "amfi_scheme",
+        "table": "AMFI_SCHEME_RAW",
+        "columns": ["AMC", "CODE", "SCHEME_NAME", "SCHEME_TYPE", "SCHEME_CATEGORY",
+                    "SCHEME_NAV_NAME", "SCHEME_MIN_AMOUNT", "LAUNCH_DATE",
+                    "CLOSURE_DATE", "ISIN_RAW"],
+        "exprs": [f"${i}" for i in range(1, 11)],
+    },
 }
 
 
