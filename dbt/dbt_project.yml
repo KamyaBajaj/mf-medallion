@@ -2,3 +2,9 @@ name: mf_medallion
 version: "1.0"
 profile: mf_medallion
 model-paths: ["models"]
+
+models:
+  mf_medallion:
+    gold:
+      +schema: GOLD_DBT
+      +materialized: table
