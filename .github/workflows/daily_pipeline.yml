@@ -1,0 +1,72 @@
+name: Daily mutual fund pipeline
+
+on:
+  schedule:
+    - cron: "0 18 * * *"      # 23:30 IST, after AMFI publishes the day's NAV
+  workflow_dispatch:           # lets you start it by hand from the Actions tab
+
+concurrency:
+  group: mf-pipeline           # never run two copies at once
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+      SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+      SNOWFLAKE_ROLE: ${{ secrets.SNOWFLAKE_ROLE }}
+      SNOWFLAKE_WAREHOUSE: ${{ secrets.SNOWFLAKE_WAREHOUSE }}
+      SNOWFLAKE_DATABASE: ${{ secrets.SNOWFLAKE_DATABASE }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Fetch and load daily NAV
+        run: python -m src.pipeline.run_daily
+
+      - name: Fetch and load scheme list
+        run: |
+          python -m src.extract.fetch_schemes
+          python -m src.load.load_bronze --dataset amfi_scheme \
+            --csv "$(ls -t data/processed/schemes_*.csv | head -1)"
+
+      - name: Build Silver and Gold with tests
+        working-directory: dbt
+        run: dbt build --profiles-dir .
+
+      - name: Load history for any new schemes
+        timeout-minutes: 30
+        run: python -m src.pipeline.backfill_history
+
+      - name: Refresh NAV tables with the new history
+        working-directory: dbt
+        run: dbt build --select fact_nav+ --profiles-dir .
+
+      - name: Generate lineage docs
+        working-directory: dbt
+        run: dbt docs generate --profiles-dir .
+
+      - name: Save lineage docs
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbt-docs
+          path: |
+            dbt/target/index.html
+            dbt/target/manifest.json
+            dbt/target/catalog.json
+
+      - name: Record failure in the run log
+        if: failure()
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python -m src.pipeline.log_failure
