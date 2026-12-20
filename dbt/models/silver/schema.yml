@@ -8,6 +8,7 @@ sources:
       - name: AMFI_SCHEME_RAW
       - name: NAVALL_RAW
       - name: NAVALL_RAW_STREAM
+      - name: NAV_HISTORY_MFAPI
 
 models:
   - name: stg_amfi_scheme

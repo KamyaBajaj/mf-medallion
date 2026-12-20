@@ -1,11 +1,6 @@
 version: 2
 
-sources:
-  - name: silver_legacy
-    database: MF_DB
-    schema: SILVER
-    tables:
-      - name: NAV_HISTORY
+
 
 models:
   - name: dim_scheme
