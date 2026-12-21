@@ -17,3 +17,9 @@ data/
 target/
 dbt_packages/
 logs/
+.env
+export/
+.venv/
+target/
+logs/
+__pycache__/
