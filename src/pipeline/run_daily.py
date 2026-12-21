@@ -24,7 +24,7 @@ from src.load.load_navall import load_navall
 from src.load.sf_conn import get_connection
 
 # ---- Integration point: adjust to wherever your refresh() function lives ----------
-from run_pipeline import refresh          # refresh("silver") / refresh("gold")
+from src.pipeline.run_pipeline import refresh          # refresh("silver") / refresh("gold")
 # -----------------------------------------------------------------------------------
 
 log = logging.getLogger("run_daily")
