@@ -23,6 +23,6 @@ snowflake-connector-python==5.3.0
 tomlkit==0.15.3
 tzdata==2026.6
 urllib3==2.8.0
-dbt-snowflake
+dbt-snowflake==1.12.6
 streamlit
 pandas
