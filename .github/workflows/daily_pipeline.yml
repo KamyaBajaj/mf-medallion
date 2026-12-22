@@ -32,7 +32,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Fetch and load daily NAV
-        run: python -m src.pipeline.run_daily
+        run: python -m src.pipeline.run_daily --no-refresh
 
       - name: Fetch and load scheme list
         run: |
