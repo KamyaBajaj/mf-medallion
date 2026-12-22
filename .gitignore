@@ -17,3 +17,10 @@ data/
 target/
 dbt_packages/
 logs/
+.env
+export/
+.venv/
+target/
+logs/
+__pycache__/
+nav_backfill.log
